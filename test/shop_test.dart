@@ -222,15 +222,15 @@ void main() {
       expect(find.bySemanticsLabel('Ads removed'), findsOneWidget);
     });
 
-    testWidgets('release (no store): money items say coming soon', (
+    testWidgets('no store (web build): no Coins tab, nothing for sale', (
       tester,
     ) async {
       await openShop(tester, payments: const NoPaymentService());
       expect(find.textContaining('no real money'), findsNothing);
       expect(find.bySemanticsLabel('Remove Ads: coming soon'), findsOneWidget);
-      await tester.tap(find.bySemanticsLabel('Coins tab'));
-      await advance(tester);
-      expect(find.textContaining('Coin packs are coming soon'), findsOneWidget);
+      expect(find.bySemanticsLabel('Coins tab'), findsNothing);
+      expect(find.bySemanticsLabel('Power-ups tab'), findsOneWidget);
+      expect(find.textContaining('Coin packs are coming soon'), findsNothing);
     });
 
     testWidgets('no ads in this build: Remove Ads is not sold', (tester) async {

@@ -118,6 +118,9 @@ class TestPaymentService implements PaymentService {
 /// which sets [StorePaymentService.onDelivered].
 final paymentServiceProvider = Provider<PaymentService>((ref) {
   if (kDebugMode || runningInTest) return TestPaymentService();
+  // The web / Microsoft Store (PWA) build has no app store billing:
+  // coins are earned by playing only.
+  if (kIsWeb) return const NoPaymentService();
   final store = StorePaymentService(IapStoreGateway());
   unawaited(store.init());
   ref.onDispose(store.dispose);

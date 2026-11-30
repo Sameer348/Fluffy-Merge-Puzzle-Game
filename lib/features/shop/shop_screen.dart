@@ -115,6 +115,11 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                   child: Column(
                     children: [
                       _Tabs(
+                        tabs: [
+                          if (payments.available) _Tab.coins,
+                          _Tab.powerUps,
+                          _Tab.cosmetics,
+                        ],
                         current: _tab,
                         scale: r.scale,
                         onTap: (t) => setState(() => _tab = t),
@@ -395,11 +400,13 @@ class _AwningPainter extends CustomPainter {
 
 class _Tabs extends StatelessWidget {
   const _Tabs({
+    required this.tabs,
     required this.current,
     required this.scale,
     required this.onTap,
   });
 
+  final List<_Tab> tabs;
   final _Tab current;
   final double scale;
   final void Function(_Tab) onTap;
@@ -421,7 +428,7 @@ class _Tabs extends StatelessWidget {
       ),
       child: Row(
         children: [
-          for (final t in _Tab.values)
+          for (final t in tabs)
             Expanded(
               child: Semantics(
                 selected: t == current,
